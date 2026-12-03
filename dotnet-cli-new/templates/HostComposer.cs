@@ -12,7 +12,7 @@ public static class HostComposer
     {
         var hab = Host.CreateApplicationBuilder(Arguments);
 
-        hab.Services.AddSingleton<ISampleCmdHandler, SampleCmdHandler>();
+        hab.Services.AddSingleton<IVersionCmdHandler, VersionCmdHandler>();
 
         // Options bound from appsettings.json:
         // hab.Services.AddOptions<MyOptions>()

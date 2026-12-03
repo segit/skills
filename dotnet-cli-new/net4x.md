@@ -33,7 +33,7 @@ namespace MyTool.Cli
         internal static RootCommand CreateCommand() =>
             new RootCommand("MyTool - description")
             {
-                new SampleCmd(),
+                new VersionCmd(),
                 new ShowCmd { new ShowPatientInfoCmd() }
             };
     }

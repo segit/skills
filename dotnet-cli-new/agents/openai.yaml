@@ -1,0 +1,5 @@
+interface:
+  display_name: "dotnet-cli-new"
+  short_description: "System.CommandLine + HostComposer .NET CLI pattern"
+policy:
+  allow_implicit_invocation: false

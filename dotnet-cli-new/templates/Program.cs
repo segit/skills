@@ -6,7 +6,7 @@ HostComposer.Arguments = args;
 
 var rootCommand = new RootCommand("MyTool - description")
 {
-    new SampleCmd()
+    new VersionCmd()
 };
 
 return await rootCommand.Parse(args).InvokeAsync();
