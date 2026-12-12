@@ -2,40 +2,47 @@
 
 ## Install
 
-```
-npx skills add segit/skills --skill chrome-cdp -g --agent claude-code
-npx skills add segit/skills --skill chrome-cdp -g --agent codex
-
-npx skills add segit/skills --skill browse-web -g --agent claude-code
-npx skills add segit/skills --skill browse-web -g --agent codex
-
-npx skills add segit/skills --skill dotnet-cli-new -g --agent claude-code
-npx skills add segit/skills --skill dotnet-cli-new -g --agent codex
-```
-
-### Single install via symlink
-
-Instead of installing every skill twice, install once in ~/.agents and link the claude folder to it, so Claude read the same copy.
-
-Then link `~/.claude/skills/chrome-cdp`  to `~/.agents/skills/chrome-cdp`.
-
-Linux / macOS:
+Install all skills for Claude Code and Codex:
 
 ```bash
-ln -s ~/.agents/skills/chrome-cdp ~/.claude/skills/chrome-cdp
+npx skills add segit/skills --skill '*' -g -a claude-code codex -y
 ```
 
-Windows (PowerShell). Creating a symlink needs Developer Mode or an elevated shell:
+Keep the quotes around `*` so the shell does not expand it. (`--all` is not the same: it installs into every agent the CLI supports.)
 
-```pwsh
-New-Item -ItemType SymbolicLink -Path "$HOME/.claude/skills/chrome-cdp" -Target "$HOME/.agents/skills/chrome-cdp"
+Install one skill:
+
+```bash
+npx skills add segit/skills --skill browse-web -g -a claude-code codex -y
 ```
 
-Without Developer Mode or admin rights, use a junction instead (no elevation needed):
+Each skill is installed once, in `~/.agents/skills/<name>`, which Codex reads. `~/.claude/skills/<name>` is a link to that copy (a junction on Windows, no admin rights needed), so both agents use the same files. Add `--copy` for separate copies instead.
 
-```pwsh
-New-Item -ItemType Junction -Path "$HOME/.claude/skills/chrome-cdp" -Target "$HOME/.agents/skills/chrome-cdp"
+### Install into a git repo
+
+To share skills with everyone who clones a repo, run the install from the repo root without `-g`:
+
+```bash
+npx skills add segit/skills --skill '*' -a claude-code codex -y
 ```
+
+This writes the skills to `.agents/skills/<name>`, records them in `skills-lock.json`, and links `.claude/skills/<name>` to them.
+
+Commit `.agents/skills/` and `skills-lock.json`, and keep the links out of git. On Windows a link is a junction with an absolute path to your own clone. On Linux and macOS it is a relative symlink, but Git for Windows checks symlinks out as text files by default. Add the links to `.gitignore`:
+
+```gitignore
+.claude/skills/browse-web
+.claude/skills/chrome-cdp
+.claude/skills/dotnet-cli-new
+```
+
+After cloning, each person recreates the links from the lock file:
+
+```bash
+npx skills install -a claude-code codex
+```
+
+When `.agents/skills/` is in the clone, this only makes the links and downloads nothing, so everyone uses the committed copy. A skill missing from `.agents/skills/` is downloaded from GitHub at the commit recorded in `skills-lock.json`, so everyone still gets the same version. `npx skills update -p` moves the skills and the lock file to the latest commit.
 
 ## Update
 
@@ -48,7 +55,7 @@ npx skills update
 Or re-run the install command for a single skill, which overwrites the installed copy:
 
 ```bash
-npx skills add segit/skills --skill dotnet-cli-new -g --agent claude-code
+npx skills add segit/skills --skill dotnet-cli-new -g -a claude-code codex -y
 ```
 
 List what is installed:
