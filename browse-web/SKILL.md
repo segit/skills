@@ -1,6 +1,6 @@
 ---
 name: browse-web
-description: "Browse the web in an agent Chrome with playwright-cli: open a site, read it, search, click, fill forms. Use when the user asks you to go somewhere on the internet and do something there."
+description: "Browse the web in an isolated agent Chrome on its own temp user data dir (not the user's browser) with playwright-cli: open a site, read it, search, click, fill forms. Use when the user asks you to go somewhere on the internet and do something there."
 ---
 
 # Browse the web
